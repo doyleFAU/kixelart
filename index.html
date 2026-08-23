@@ -10,7 +10,7 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <title>Kixelart</title>
   <script src="js/theme-init.js"></script>
-  <link rel="stylesheet" href="css/main.css?v=12">
+  <link rel="stylesheet" href="css/main.css?v=13">
 </head>
 <body>
   <div class="app">
@@ -20,7 +20,7 @@
         <h1>Kixelart</h1>
       </div>
       <div class="header-actions">
-        <button id="btn-theme" class="btn btn-ghost btn-theme" type="button">☾ Dark</button>
+        <button id="btn-theme" class="btn btn-ghost btn-theme" type="button">Dark</button>
         <button id="btn-new" class="btn btn-ghost" title="New canvas">New</button>
         <button id="btn-import" class="btn btn-ghost" title="Import PNG">Import</button>
         <input type="file" id="file-input" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
@@ -34,7 +34,7 @@
           <option value="8">8×</option>
           <option value="16">16×</option>
         </select>
-        <button id="btn-download" class="btn btn-primary">Download PNG</button>
+        <button id="btn-download" class="btn btn-primary"><span class="btn-label-long">Download PNG</span><span class="btn-label-short">Export</span></button>
       </div>
     </header>
 
@@ -42,6 +42,10 @@
 
     <main class="main">
       <aside class="sidebar" id="sidebar">
+        <div class="sidebar-mobile-head">
+          <span class="sidebar-mobile-title">Tools &amp; colors</span>
+          <button type="button" id="btn-sidebar-close" class="sidebar-close" aria-label="Close panel">Close</button>
+        </div>
         <section class="panel">
           <h2>Tools</h2>
           <div class="tool-grid">
@@ -251,6 +255,6 @@
     </nav>
   </div>
 
-  <script type="module" src="js/main.js?v=12"></script>
+  <script type="module" src="js/main.js?v=13"></script>
 </body>
 </html>

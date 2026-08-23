@@ -1,4 +1,4 @@
-import { ZOOM_MIN, ZOOM_MAX, ZOOM_ACTUAL } from "./config.js";
+import { ZOOM_MIN, ZOOM_MAX, ZOOM_ACTUAL, MOBILE_MEDIA_QUERY } from "./config.js";
 import { state } from "./state.js";
 import { el } from "./elements.js";
 import { safeCssColor } from "./utils/security.js";
@@ -92,9 +92,11 @@ export function setZoom(newZoom) {
 }
 
 export function fitZoom() {
-  const pad = 48;
+  const mobile = window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+  const pad = mobile ? 12 : 48;
   const availW = el.scroll.clientWidth - pad;
   const availH = el.scroll.clientHeight - pad;
+  if (availW <= 0 || availH <= 0) return;
   const fit = Math.floor(Math.min(availW / state.gridSize, availH / state.gridSize));
   setZoom(Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, fit)));
 }

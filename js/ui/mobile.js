@@ -1,14 +1,12 @@
+import { MOBILE_MEDIA_QUERY } from "../config.js";
 import { state } from "../state.js";
-import { el } from "../elements.js";
 import { selectTool } from "../color/picker.js";
 import { undo } from "../history.js";
-import { render, fitZoom } from "../renderer.js";
+import { fitZoom, render } from "../renderer.js";
 import { scheduleSave } from "../storage/project.js";
 
-const MOBILE_QUERY = "(max-width: 768px)";
-
 export function isMobileLayout() {
-  return window.matchMedia(MOBILE_QUERY).matches;
+  return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
 }
 
 function syncMobileToolButtons() {
@@ -31,6 +29,7 @@ function setSidebarOpen(open) {
   sidebar.classList.toggle("is-open", open);
   backdrop.classList.toggle("is-open", open);
   backdrop.hidden = !open;
+  document.body.classList.toggle("sidebar-open", open);
   if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
@@ -46,12 +45,14 @@ function toggleSidebar() {
 export function bindMobileUI() {
   const panelBtn = document.getElementById("btn-mobile-panel");
   const backdrop = document.getElementById("sidebar-backdrop");
+  const closeBtn = document.getElementById("btn-sidebar-close");
   const colorBtn = document.getElementById("mobile-color-btn");
   const undoBtn = document.getElementById("btn-mobile-undo");
   const secondaryBtn = document.getElementById("btn-mobile-secondary");
 
   panelBtn?.addEventListener("click", toggleSidebar);
   backdrop?.addEventListener("click", closeSidebar);
+  closeBtn?.addEventListener("click", closeSidebar);
 
   document.querySelectorAll(".mobile-tool-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -79,14 +80,17 @@ export function bindMobileUI() {
     secondaryBtn.classList.toggle("active", state.mobileSecondaryMode);
   });
 
-  // Close drawer after picking a palette swatch or saving art
   document.getElementById("sidebar")?.addEventListener("click", (e) => {
-    if (e.target.closest(".palette-swatch, #btn-save-art, .gallery-item")) {
+    if (
+      e.target.closest(
+        ".palette-swatch, #btn-save-art, .gallery-item, .tool-btn, .size-btn, #btn-add-color"
+      )
+    ) {
       closeSidebar();
     }
   });
 
-  window.matchMedia(MOBILE_QUERY).addEventListener("change", () => {
+  window.matchMedia(MOBILE_MEDIA_QUERY).addEventListener("change", () => {
     closeSidebar();
     fitZoom();
   });
@@ -97,4 +101,5 @@ export function bindMobileUI() {
 
   syncMobileToolButtons();
   syncMobileColorSwatch();
+  requestAnimationFrame(fitZoom);
 }

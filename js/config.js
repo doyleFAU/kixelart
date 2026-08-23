@@ -21,3 +21,7 @@ export const DEFAULT_PALETTE = [
 export const ZOOM_MIN = 4;
 export const ZOOM_MAX = 64;
 export const ZOOM_ACTUAL = 16;
+
+/** Portrait phones, landscape phones, and narrow touch layouts */
+export const MOBILE_MEDIA_QUERY =
+  "(max-width: 768px), (max-height: 500px) and (max-width: 960px)";

@@ -16,11 +16,15 @@ export function toggleTheme() {
   setTheme(getTheme() === "dark" ? "light" : "dark");
 }
 
+function themeButtonText(dark) {
+  return dark ? "Light" : "Dark";
+}
+
 export function updateThemeButton() {
   const btn = document.getElementById("btn-theme");
   if (!btn) return;
   const dark = getTheme() === "dark";
-  btn.textContent = dark ? "☀ Light" : "☾ Dark";
+  btn.textContent = themeButtonText(dark);
   btn.title = dark ? "Switch to light theme" : "Switch to dark theme";
   btn.setAttribute("aria-label", btn.title);
 }

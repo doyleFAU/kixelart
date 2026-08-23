@@ -21,6 +21,10 @@
     overflow: hidden;
   }
 
+  body.export-open {
+    overflow: hidden;
+  }
+
   .app {
     height: 100dvh;
     height: -webkit-fill-available;

@@ -18,6 +18,10 @@ body {
   line-height: 1.4;
 }
 
+body.export-open {
+  overflow: hidden;
+}
+
 .app {
   display: flex;
   flex-direction: column;

@@ -10,7 +10,7 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <title>Kixelart</title>
   <script src="js/theme-init.js"></script>
-  <link rel="stylesheet" href="css/main.css?v=16">
+  <link rel="stylesheet" href="css/main.css?v=17">
 </head>
 <body>
   <div class="app">
@@ -254,20 +254,38 @@
       </button>
     </nav>
 
-    <div id="export-overlay" class="export-overlay" hidden aria-hidden="true">
-      <div class="export-overlay-panel" role="dialog" aria-labelledby="export-overlay-title">
-        <h2 id="export-overlay-title" class="export-overlay-title">Save your art</h2>
-        <img id="export-preview-img" class="export-preview-img" alt="Exported pixel art">
-        <div class="export-overlay-actions">
-          <button type="button" id="btn-export-share" class="btn btn-primary">Share / Save</button>
-          <a id="export-download-link" class="btn btn-ghost export-download-link" download>Download PNG</a>
+    <div id="export-overlay" class="export-modal" hidden aria-hidden="true">
+      <div class="export-modal-backdrop" data-export-dismiss></div>
+      <div class="export-modal-panel" role="dialog" aria-modal="true" aria-labelledby="export-overlay-title">
+        <button type="button" id="btn-export-dismiss" class="export-modal-close" aria-label="Close">×</button>
+        <div class="export-modal-header">
+          <div class="export-modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          </div>
+          <div>
+            <h2 id="export-overlay-title" class="export-modal-title">Download your art?</h2>
+            <p class="export-modal-subtitle">Save this piece as a PNG to your device</p>
+          </div>
         </div>
-        <p class="export-overlay-hint">iPhone: tap Share / Save, then Save Image or Save to Files. You can also press and hold the image above.</p>
-        <button type="button" id="btn-export-close" class="btn btn-ghost export-overlay-done">Done</button>
+        <div class="export-modal-preview">
+          <div class="export-modal-checker">
+            <img id="export-preview-img" class="export-preview-img" alt="Preview of your pixel art">
+          </div>
+        </div>
+        <p id="export-modal-meta" class="export-modal-meta"></p>
+        <div class="export-modal-actions">
+          <button type="button" id="btn-export-confirm" class="btn btn-primary export-modal-download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download PNG
+          </button>
+          <button type="button" id="btn-export-share" class="btn btn-ghost export-modal-share" hidden>Share</button>
+          <button type="button" id="btn-export-close" class="btn btn-ghost export-modal-cancel">Cancel</button>
+        </div>
+        <p id="export-modal-hint" class="export-modal-hint" hidden></p>
       </div>
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=16"></script>
+  <script type="module" src="js/main.js?v=17"></script>
 </body>
 </html>

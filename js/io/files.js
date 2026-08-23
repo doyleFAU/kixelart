@@ -209,39 +209,55 @@ function showExportOverlay(exportData) {
   const overlay = document.getElementById("export-overlay");
   const img = document.getElementById("export-preview-img");
   const shareBtn = document.getElementById("btn-export-share");
-  const downloadLink = document.getElementById("export-download-link");
+  const meta = document.getElementById("export-modal-meta");
+  const hint = document.getElementById("export-modal-hint");
   if (!overlay || !img) return;
 
   clearPendingExport();
   pendingExport = exportData;
 
   img.src = exportData.blobUrl;
-  if (downloadLink) {
-    downloadLink.href = exportData.blobUrl;
-    downloadLink.download = exportData.filename;
+  if (meta) {
+    meta.textContent = `${exportData.gridSize} × ${exportData.gridSize} · ${exportData.scale}× export · PNG`;
+  }
+  if (hint) {
+    hint.hidden = true;
+    hint.textContent = "";
+    hint.classList.remove("success");
   }
   if (shareBtn) {
-    shareBtn.hidden = typeof navigator.share !== "function";
+    shareBtn.hidden = !isMobileExportContext() || typeof navigator.share !== "function";
   }
 
   overlay.hidden = false;
   overlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("export-open");
+  document.getElementById("btn-export-confirm")?.focus();
 }
 
 function hideExportPreview() {
   const overlay = document.getElementById("export-overlay");
   const img = document.getElementById("export-preview-img");
-  const downloadLink = document.getElementById("export-download-link");
+  const hint = document.getElementById("export-modal-hint");
   if (!overlay) return;
 
   overlay.hidden = true;
   overlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("export-open");
   if (img) img.removeAttribute("src");
-  if (downloadLink) {
-    downloadLink.removeAttribute("href");
-    downloadLink.removeAttribute("download");
+  if (hint) {
+    hint.hidden = true;
+    hint.classList.remove("success");
   }
   clearPendingExport();
+}
+
+function showExportHint(message, success = false) {
+  const hint = document.getElementById("export-modal-hint");
+  if (!hint) return;
+  hint.textContent = message;
+  hint.hidden = false;
+  hint.classList.toggle("success", success);
 }
 
 async function shareExportFile() {
@@ -253,6 +269,7 @@ async function shareExportFile() {
       const payload = { files: [file], title: "Kixelart export" };
       if (!navigator.canShare || navigator.canShare(payload)) {
         await navigator.share(payload);
+        showExportHint("Shared successfully.", true);
         return;
       }
     } catch (err) {
@@ -261,6 +278,31 @@ async function shareExportFile() {
   }
 
   triggerBlobDownload(blob, filename);
+  showExportHint("Download started.", true);
+}
+
+async function confirmExportDownload() {
+  if (!pendingExport) return;
+  const { blob, filename, file } = pendingExport;
+
+  if (isMobileExportContext() && typeof navigator.share === "function") {
+    try {
+      const payload = { files: [file], title: "Kixelart export" };
+      if (!navigator.canShare || navigator.canShare(payload)) {
+        await navigator.share(payload);
+        showExportHint("Choose Save Image or Save to Files in the share menu.", true);
+        return;
+      }
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+    }
+  }
+
+  triggerBlobDownload(blob, filename);
+  showExportHint("Download started — check your downloads folder.", true);
+  if (!isMobileExportContext()) {
+    setTimeout(hideExportPreview, 900);
+  }
 }
 
 export function downloadPNG() {
@@ -271,13 +313,14 @@ export function downloadPNG() {
   const blobUrl = URL.createObjectURL(blob);
   const file = new File([blob], filename, { type: "image/png" });
 
-  if (isMobileExportContext()) {
-    showExportOverlay({ blob, blobUrl, file, filename });
-    return;
-  }
-
-  triggerBlobDownload(blob, filename);
-  URL.revokeObjectURL(blobUrl);
+  showExportOverlay({
+    blob,
+    blobUrl,
+    file,
+    filename,
+    scale,
+    gridSize: state.gridSize,
+  });
 }
 
 export function importImage(file) {
@@ -325,10 +368,17 @@ export function importImage(file) {
 
 export function bindFileIO() {
   document.getElementById("btn-download").addEventListener("click", downloadPNG);
+  document.getElementById("btn-export-confirm")?.addEventListener("click", confirmExportDownload);
   document.getElementById("btn-export-close")?.addEventListener("click", hideExportPreview);
+  document.getElementById("btn-export-dismiss")?.addEventListener("click", hideExportPreview);
   document.getElementById("btn-export-share")?.addEventListener("click", shareExportFile);
   document.getElementById("export-overlay")?.addEventListener("click", (e) => {
-    if (e.target.id === "export-overlay") hideExportPreview();
+    if (e.target.matches("[data-export-dismiss]")) hideExportPreview();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !document.getElementById("export-overlay")?.hidden) {
+      hideExportPreview();
+    }
   });
   document.getElementById("btn-import").addEventListener("click", () => {
     document.getElementById("file-input").click();

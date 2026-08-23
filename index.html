@@ -10,7 +10,7 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <title>Kixelart</title>
   <script src="js/theme-init.js"></script>
-  <link rel="stylesheet" href="css/main.css?v=11">
+  <link rel="stylesheet" href="css/main.css?v=12">
 </head>
 <body>
   <div class="app">
@@ -223,20 +223,34 @@
     </main>
 
     <nav class="mobile-bar" id="mobile-bar" aria-label="Drawing tools">
-      <button id="btn-mobile-panel" class="mobile-bar-btn" type="button" aria-label="Tools and colors" aria-expanded="false">☰</button>
-      <button class="mobile-bar-btn mobile-tool-btn active" type="button" data-tool="brush" aria-label="Brush">✎</button>
-      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="eraser" aria-label="Eraser">⌫</button>
-      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="fill" aria-label="Fill">▣</button>
-      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="picker" aria-label="Pick color">◉</button>
-      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="hand" aria-label="Pan">✋</button>
-      <button id="btn-mobile-undo" class="mobile-bar-btn" type="button" aria-label="Undo">↩</button>
-      <button id="btn-mobile-secondary" class="mobile-bar-btn mobile-secondary-btn" type="button" aria-label="Use secondary color" aria-pressed="false">2nd</button>
+      <button id="btn-mobile-panel" class="mobile-bar-btn" type="button" aria-label="Tools and colors" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="mobile-bar-btn mobile-tool-btn active" type="button" data-tool="brush" aria-label="Brush">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      </button>
+      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="eraser" aria-label="Eraser">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 20H7L3 16l10-10 7 7-4 4"/><path d="M6.5 17.5l4-4"/></svg>
+      </button>
+      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="fill" aria-label="Fill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 11l-8-8-8.6 8.6a2 2 0 000 2.8l5.2 5.2a2 2 0 002.8 0L19 11z"/><path d="M5 21h14"/><path d="M18 21l2-2"/></svg>
+      </button>
+      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="picker" aria-label="Pick color">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 22l1-1h3l9-9"/><path d="M12 6l6-6 4 4-6 6-4-4z"/></svg>
+      </button>
+      <button class="mobile-bar-btn mobile-tool-btn" type="button" data-tool="hand" aria-label="Pan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 11V6a2 2 0 00-4 0v5"/><path d="M14 10V4a2 2 0 00-4 0v6"/><path d="M10 10.5V5a2 2 0 00-4 0v10"/><path d="M6 15v1a6 6 0 006 6h1a5 5 0 005-5v-3"/></svg>
+      </button>
+      <button id="btn-mobile-undo" class="mobile-bar-btn" type="button" aria-label="Undo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 015.5 5.5v0a5.5 5.5 0 01-5.5 5.5H11"/></svg>
+      </button>
+      <button id="btn-mobile-secondary" class="mobile-bar-btn mobile-secondary-btn" type="button" aria-label="Use secondary color" aria-pressed="false">Alt</button>
       <button id="mobile-color-btn" class="mobile-color-btn" type="button" aria-label="Current color">
         <span id="mobile-color-swatch" class="mobile-color-swatch"></span>
       </button>
     </nav>
   </div>
 
-  <script type="module" src="js/main.js?v=11"></script>
+  <script type="module" src="js/main.js?v=12"></script>
 </body>
 </html>

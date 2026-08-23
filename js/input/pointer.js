@@ -8,6 +8,7 @@ import {
   clearShapePreview,
   schedulePixelRender,
   flushPixelRender,
+  setZoom,
 } from "../renderer.js";
 import {
   activeDrawColor,
@@ -21,6 +22,11 @@ import {
 import { setColor } from "../color/picker.js";
 
 const SHAPE_TOOLS = new Set(["line", "rect", "circle"]);
+const activePointers = new Map();
+
+function pointerDistance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
 
 function shouldPan(e) {
   if (e.button === 1) return true;
@@ -129,11 +135,46 @@ function endInteraction() {
   state.useSecondaryColor = false;
 }
 
+function startPinchIfNeeded() {
+  if (activePointers.size !== 2) return false;
+  endInteraction();
+  const [a, b] = [...activePointers.values()];
+  state.pinchStartDistance = pointerDistance(a, b);
+  state.pinchStartZoom = state.zoom;
+  state.interactionMode = "pinch";
+  return true;
+}
+
+function trackPointerDown(e) {
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  return startPinchIfNeeded();
+}
+
+function trackPointerMove(e) {
+  if (!activePointers.has(e.pointerId)) return false;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  return state.interactionMode === "pinch" && activePointers.size === 2;
+}
+
+function trackPointerUp(e) {
+  activePointers.delete(e.pointerId);
+  if (state.interactionMode === "pinch") {
+    if (activePointers.size < 2) state.interactionMode = null;
+    return true;
+  }
+  return false;
+}
+
 function onPointerDown(e) {
+  if (trackPointerDown(e)) {
+    e.preventDefault();
+    return;
+  }
+  if (state.interactionMode === "pinch") return;
   if (state.activePointerId !== null) return;
   if (e.button > 2) return;
 
-  state.useSecondaryColor = e.button === 2;
+  state.useSecondaryColor = e.button === 2 || state.mobileSecondaryMode;
   const onCanvas = isCanvasTarget(e);
 
   if (shouldPan(e) && (onCanvas || e.target === el.scroll)) {
@@ -171,6 +212,17 @@ function onPointerDown(e) {
 }
 
 function onPointerMove(e) {
+  if (trackPointerMove(e)) {
+    const [a, b] = [...activePointers.values()];
+    const dist = pointerDistance(a, b);
+    if (state.pinchStartDistance > 0) {
+      setZoom(Math.round(state.pinchStartZoom * (dist / state.pinchStartDistance)));
+    }
+    e.preventDefault();
+    return;
+  }
+
+  if (state.interactionMode === "pinch") return;
   if (e.pointerId !== state.activePointerId) return;
 
   if (state.interactionMode === "pan") {
@@ -194,6 +246,12 @@ function onPointerMove(e) {
 }
 
 function onPointerUp(e) {
+  if (trackPointerUp(e)) {
+    e.preventDefault();
+    return;
+  }
+
+  if (state.interactionMode === "pinch") return;
   if (e.pointerId !== state.activePointerId) return;
 
   if (state.interactionMode === "shape" && state.shapeStart) {
@@ -211,6 +269,11 @@ function onPointerUp(e) {
 }
 
 function onPointerCancel(e) {
+  activePointers.delete(e.pointerId);
+  if (state.interactionMode === "pinch" && activePointers.size < 2) {
+    state.interactionMode = null;
+    return;
+  }
   if (e.pointerId !== state.activePointerId) return;
   endInteraction();
 }
@@ -228,7 +291,11 @@ export function bindPointerInput() {
   el.scroll.addEventListener("pointercancel", onPointerCancel);
   el.canvasWrap.addEventListener("contextmenu", (e) => e.preventDefault());
   el.scroll.addEventListener("dragstart", (e) => e.preventDefault());
-  window.addEventListener("blur", endInteraction);
+  el.scroll.style.touchAction = "none";
+  window.addEventListener("blur", () => {
+    activePointers.clear();
+    endInteraction();
+  });
 }
 
 export { endInteraction };

@@ -31,6 +31,9 @@ export const state = {
   strokeStarted: false,
   drawRaf: null,
   eraseConfirmOpen: false,
+  mobileSecondaryMode: false,
+  pinchStartDistance: 0,
+  pinchStartZoom: 16,
 
   // auth (Supabase)
   authUser: null,

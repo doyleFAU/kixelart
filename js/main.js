@@ -15,6 +15,7 @@ import { bindKeyboard } from "./input/keyboard.js";
 import { bindFileIO } from "./io/files.js";
 import { bindUI, restoreGallerySelection } from "./ui/bindings.js";
 import { bindTheme } from "./ui/theme.js";
+import { bindMobileUI } from "./ui/mobile.js";
 import { initAuth } from "./supabase/auth.js";
 import { state } from "./state.js";
 import { el } from "./elements.js";
@@ -40,6 +41,7 @@ async function init() {
   bindFileIO();
   bindUI();
   bindTheme();
+  bindMobileUI();
   initGalleryUI();
   await initAuth();
 

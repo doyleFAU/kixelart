@@ -28,10 +28,18 @@
   }
 
   .header {
-    padding: 8px 10px;
-    padding-top: max(8px, env(safe-area-inset-top));
-    gap: 8px;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: center;
+    padding: 6px 10px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    gap: 6px;
     min-height: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    gap: 0;
   }
 
   .logo h1 {
@@ -39,29 +47,33 @@
   }
 
   .logo-icon {
-    font-size: 20px;
+    font-size: 18px;
+    line-height: 1;
   }
 
   .header-actions {
-    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex: unset;
     min-width: 0;
-    justify-content: flex-start;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 6px;
-    padding-bottom: 2px;
-    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
-  }
-
-  .header-actions::-webkit-scrollbar {
-    display: none;
+    overflow: visible;
+    gap: 4px;
+    padding-bottom: 0;
+    mask-image: none;
   }
 
   .header-actions .btn {
-    flex-shrink: 0;
-    padding: 8px 10px;
-    font-size: 12px;
+    flex-shrink: unset;
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .header-actions #btn-download.btn-primary {
+    padding: 7px 4px;
+    font-size: 11px;
   }
 
   .header-actions #btn-undo,
@@ -72,8 +84,20 @@
   }
 
   .btn-theme {
-    min-width: auto;
-    order: 99;
+    min-width: 0;
+    order: 4;
+  }
+
+  .header-actions #btn-new {
+    order: 1;
+  }
+
+  .header-actions #btn-import {
+    order: 2;
+  }
+
+  .header-actions #btn-download {
+    order: 3;
   }
 
   .btn-label-long {
@@ -199,30 +223,34 @@
   }
 
   .zoom-controls {
-    padding: 6px 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    gap: 4px;
     flex-shrink: 0;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  .zoom-controls::-webkit-scrollbar {
+  .zoom-controls .btn-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .zoom-controls .btn-small,
+  .zoom-controls #btn-zoom-fit,
+  .zoom-controls #btn-zoom-1x,
+  .zoom-controls .save-status {
     display: none;
   }
 
-  .zoom-controls .btn-small {
-    padding: 6px 8px;
-    font-size: 11px;
-  }
-
-  .zoom-controls #btn-zoom-1x {
-    display: none;
-  }
-
-  .save-status {
-    margin-left: 0;
-    font-size: 11px;
-    white-space: nowrap;
+  #zoom-label {
+    font-size: 12px;
+    min-width: 40px;
+    flex-shrink: 0;
   }
 
   .cursor-pos {
@@ -332,27 +360,23 @@
     }
 
     .header-actions .btn {
-      padding: 6px 8px;
-      font-size: 11px;
+      padding: 5px 2px;
+      font-size: 10px;
     }
 
     .zoom-controls {
-      padding: 4px 8px;
+      padding: 2px 8px;
     }
 
     .zoom-controls .btn-icon {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       font-size: 16px;
     }
 
     #zoom-label {
-      font-size: 12px;
-      min-width: 44px;
-    }
-
-    .save-status {
-      display: none;
+      font-size: 11px;
+      min-width: 36px;
     }
 
     .mobile-bar {

@@ -180,3 +180,57 @@
   color: var(--text);
   text-align: center;
 }
+
+.export-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: rgba(10, 16, 12, 0.72);
+}
+
+.export-overlay[hidden] {
+  display: none;
+}
+
+.export-overlay-panel {
+  width: min(100%, 360px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.export-overlay-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.export-overlay-hint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.export-preview-img {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  margin: 0 auto 14px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--thumb-bg);
+}
+
+.export-overlay-done {
+  width: 100%;
+}

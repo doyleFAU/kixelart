@@ -5,6 +5,7 @@ import { isAllowedImageFile, sanitizeExportScale } from "../utils/security.js";
 import { saveState } from "../history.js";
 import { render } from "../renderer.js";
 import { scheduleSave } from "../storage/project.js";
+import { MOBILE_MEDIA_QUERY } from "../config.js";
 
 function colorSum(hex) {
   const rgb = hexToRgb(hex);
@@ -140,7 +141,16 @@ function pixelsFromImageData(data, srcW, srcH, gridSize) {
   return pixels;
 }
 
-export function downloadPNG() {
+function dataUrlToBlob(dataUrl) {
+  const [header, base64] = dataUrl.split(",");
+  const mime = header.match(/:(.*?);/)?.[1] || "image/png";
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+function buildExportCanvas() {
   const scale = sanitizeExportScale(document.getElementById("export-scale").value);
   const transparent = document.getElementById("export-transparent").checked;
   const exportCanvas = document.createElement("canvas");
@@ -168,11 +178,65 @@ export function downloadPNG() {
     }
   }
   ectx.drawImage(temp, 0, 0, exportCanvas.width, exportCanvas.height);
+  return { exportCanvas, scale };
+}
 
+function showExportPreview(dataUrl) {
+  const overlay = document.getElementById("export-overlay");
+  const img = document.getElementById("export-preview-img");
+  if (!overlay || !img) return;
+  img.src = dataUrl;
+  overlay.hidden = false;
+  overlay.setAttribute("aria-hidden", "false");
+}
+
+function hideExportPreview() {
+  const overlay = document.getElementById("export-overlay");
+  const img = document.getElementById("export-preview-img");
+  if (!overlay) return;
+  overlay.hidden = true;
+  overlay.setAttribute("aria-hidden", "true");
+  if (img) img.removeAttribute("src");
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  link.download = `kixelart-${state.gridSize}x${state.gridSize}-${scale}x-${Date.now()}.png`;
-  link.href = exportCanvas.toDataURL("image/png");
+  link.href = url;
+  link.download = filename;
+  link.style.display = "none";
+  document.body.appendChild(link);
   link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function isMobileExportContext() {
+  return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+}
+
+export function downloadPNG() {
+  const { exportCanvas, scale } = buildExportCanvas();
+  const dataUrl = exportCanvas.toDataURL("image/png");
+  const filename = `kixelart-${state.gridSize}x${state.gridSize}-${scale}x-${Date.now()}.png`;
+  const blob = dataUrlToBlob(dataUrl);
+  const file = new File([blob], filename, { type: "image/png" });
+
+  if (navigator.canShare?.({ files: [file] })) {
+    navigator.share({ files: [file], title: "Kixelart export" }).catch((err) => {
+      if (err?.name === "AbortError") return;
+      if (isMobileExportContext()) showExportPreview(dataUrl);
+      else triggerBlobDownload(blob, filename);
+    });
+    return;
+  }
+
+  if (isMobileExportContext()) {
+    showExportPreview(dataUrl);
+    return;
+  }
+
+  triggerBlobDownload(blob, filename);
 }
 
 export function importImage(file) {
@@ -220,6 +284,10 @@ export function importImage(file) {
 
 export function bindFileIO() {
   document.getElementById("btn-download").addEventListener("click", downloadPNG);
+  document.getElementById("btn-export-close")?.addEventListener("click", hideExportPreview);
+  document.getElementById("export-overlay")?.addEventListener("click", (e) => {
+    if (e.target.id === "export-overlay") hideExportPreview();
+  });
   document.getElementById("btn-import").addEventListener("click", () => {
     document.getElementById("file-input").click();
   });

@@ -181,22 +181,16 @@ function buildExportCanvas() {
   return { exportCanvas, scale };
 }
 
-function showExportPreview(dataUrl) {
-  const overlay = document.getElementById("export-overlay");
-  const img = document.getElementById("export-preview-img");
-  if (!overlay || !img) return;
-  img.src = dataUrl;
-  overlay.hidden = false;
-  overlay.setAttribute("aria-hidden", "false");
+/** @type {{ blob: Blob, blobUrl: string, file: File, filename: string } | null} */
+let pendingExport = null;
+
+function clearPendingExport() {
+  if (pendingExport?.blobUrl) URL.revokeObjectURL(pendingExport.blobUrl);
+  pendingExport = null;
 }
 
-function hideExportPreview() {
-  const overlay = document.getElementById("export-overlay");
-  const img = document.getElementById("export-preview-img");
-  if (!overlay) return;
-  overlay.hidden = true;
-  overlay.setAttribute("aria-hidden", "true");
-  if (img) img.removeAttribute("src");
+function isMobileExportContext() {
+  return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
 }
 
 function triggerBlobDownload(blob, filename) {
@@ -211,8 +205,62 @@ function triggerBlobDownload(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function isMobileExportContext() {
-  return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+function showExportOverlay(exportData) {
+  const overlay = document.getElementById("export-overlay");
+  const img = document.getElementById("export-preview-img");
+  const shareBtn = document.getElementById("btn-export-share");
+  const downloadLink = document.getElementById("export-download-link");
+  if (!overlay || !img) return;
+
+  clearPendingExport();
+  pendingExport = exportData;
+
+  img.src = exportData.blobUrl;
+  if (downloadLink) {
+    downloadLink.href = exportData.blobUrl;
+    downloadLink.download = exportData.filename;
+  }
+  if (shareBtn) {
+    shareBtn.hidden = typeof navigator.share !== "function";
+  }
+
+  overlay.hidden = false;
+  overlay.setAttribute("aria-hidden", "false");
+}
+
+function hideExportPreview() {
+  const overlay = document.getElementById("export-overlay");
+  const img = document.getElementById("export-preview-img");
+  const downloadLink = document.getElementById("export-download-link");
+  if (!overlay) return;
+
+  overlay.hidden = true;
+  overlay.setAttribute("aria-hidden", "true");
+  if (img) img.removeAttribute("src");
+  if (downloadLink) {
+    downloadLink.removeAttribute("href");
+    downloadLink.removeAttribute("download");
+  }
+  clearPendingExport();
+}
+
+async function shareExportFile() {
+  if (!pendingExport) return;
+  const { file, blob, filename } = pendingExport;
+
+  if (typeof navigator.share === "function") {
+    try {
+      const payload = { files: [file], title: "Kixelart export" };
+      if (!navigator.canShare || navigator.canShare(payload)) {
+        await navigator.share(payload);
+        return;
+      }
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+    }
+  }
+
+  triggerBlobDownload(blob, filename);
 }
 
 export function downloadPNG() {
@@ -220,23 +268,16 @@ export function downloadPNG() {
   const dataUrl = exportCanvas.toDataURL("image/png");
   const filename = `kixelart-${state.gridSize}x${state.gridSize}-${scale}x-${Date.now()}.png`;
   const blob = dataUrlToBlob(dataUrl);
+  const blobUrl = URL.createObjectURL(blob);
   const file = new File([blob], filename, { type: "image/png" });
 
-  if (navigator.canShare?.({ files: [file] })) {
-    navigator.share({ files: [file], title: "Kixelart export" }).catch((err) => {
-      if (err?.name === "AbortError") return;
-      if (isMobileExportContext()) showExportPreview(dataUrl);
-      else triggerBlobDownload(blob, filename);
-    });
-    return;
-  }
-
   if (isMobileExportContext()) {
-    showExportPreview(dataUrl);
+    showExportOverlay({ blob, blobUrl, file, filename });
     return;
   }
 
   triggerBlobDownload(blob, filename);
+  URL.revokeObjectURL(blobUrl);
 }
 
 export function importImage(file) {
@@ -285,6 +326,7 @@ export function importImage(file) {
 export function bindFileIO() {
   document.getElementById("btn-download").addEventListener("click", downloadPNG);
   document.getElementById("btn-export-close")?.addEventListener("click", hideExportPreview);
+  document.getElementById("btn-export-share")?.addEventListener("click", shareExportFile);
   document.getElementById("export-overlay")?.addEventListener("click", (e) => {
     if (e.target.id === "export-overlay") hideExportPreview();
   });

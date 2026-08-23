@@ -10,7 +10,7 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <title>Kixelart</title>
   <script src="js/theme-init.js"></script>
-  <link rel="stylesheet" href="css/main.css?v=15">
+  <link rel="stylesheet" href="css/main.css?v=16">
 </head>
 <body>
   <div class="app">
@@ -257,13 +257,17 @@
     <div id="export-overlay" class="export-overlay" hidden aria-hidden="true">
       <div class="export-overlay-panel" role="dialog" aria-labelledby="export-overlay-title">
         <h2 id="export-overlay-title" class="export-overlay-title">Save your art</h2>
-        <p class="export-overlay-hint">Press and hold the image, then choose Save to Photos or Add to Files.</p>
         <img id="export-preview-img" class="export-preview-img" alt="Exported pixel art">
-        <button type="button" id="btn-export-close" class="btn btn-primary export-overlay-done">Done</button>
+        <div class="export-overlay-actions">
+          <button type="button" id="btn-export-share" class="btn btn-primary">Share / Save</button>
+          <a id="export-download-link" class="btn btn-ghost export-download-link" download>Download PNG</a>
+        </div>
+        <p class="export-overlay-hint">iPhone: tap Share / Save, then Save Image or Save to Files. You can also press and hold the image above.</p>
+        <button type="button" id="btn-export-close" class="btn btn-ghost export-overlay-done">Done</button>
       </div>
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=15"></script>
+  <script type="module" src="js/main.js?v=16"></script>
 </body>
 </html>

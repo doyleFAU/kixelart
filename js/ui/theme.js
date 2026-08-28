@@ -1,3 +1,7 @@
+/**
+ * Light / dark theme toggle and persistence.
+ * @module ui/theme
+ */
 import { THEME_STORAGE_KEY } from "../config.js";
 import { sanitizeTheme } from "../utils/security.js";
 

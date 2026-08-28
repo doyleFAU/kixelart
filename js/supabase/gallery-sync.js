@@ -1,3 +1,8 @@
+/**
+ * Bidirectional My Art sync with Supabase.
+ * Policy: upload local first; append cloud-only items; never overwrite local pixels.
+ * @module supabase/gallery-sync
+ */
 import {
   GALLERY_INDEX_KEY,
   GALLERY_ITEM_PREFIX,

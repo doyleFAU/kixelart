@@ -1,3 +1,7 @@
+/**
+ * Lazy-loaded Supabase client (CDN ESM). Disabled when env keys are empty.
+ * @module supabase/client
+ */
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./env.js";
 
 let clientPromise = null;

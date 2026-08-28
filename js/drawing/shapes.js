@@ -1,3 +1,8 @@
+/**
+ * Low-level shape iterators: lines, rects, ellipses (Bresenham-style).
+ * Used by canvas.js for outline and filled previews.
+ * @module drawing/shapes
+ */
 export function getEllipseParams(x0, y0, x1, y1) {
   const minX = Math.min(x0, x1), maxX = Math.max(x0, x1);
   const minY = Math.min(y0, y1), maxY = Math.max(y0, y1);

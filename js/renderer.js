@@ -1,8 +1,13 @@
+/**
+ * Canvas rendering, grid overlay, zoom, and pointer → pixel coordinate mapping.
+ * @module renderer
+ */
 import { ZOOM_MIN, ZOOM_MAX, ZOOM_ACTUAL, MOBILE_MEDIA_QUERY } from "./config.js";
 import { state } from "./state.js";
 import { el } from "./elements.js";
 import { safeCssColor } from "./utils/security.js";
 
+/** Update the small 1× preview thumbnail in the footer. */
 export function updatePreview() {
   const maxPreview = 64;
   const scale = Math.min(maxPreview / state.gridSize, 8);
@@ -15,6 +20,7 @@ export function updatePreview() {
   el.previewCtx.drawImage(el.canvas, 0, 0, w, h);
 }
 
+/** Redraw grid lines on the overlay canvas (hidden when showGrid is false). */
 export function drawGridOverlay() {
   const displaySize = state.gridSize * state.zoom;
   el.gridOverlay.width = displaySize;
@@ -65,6 +71,7 @@ export function applyZoom() {
   el.zoomLabel.textContent = `${state.zoom}px`;
 }
 
+/** Paint all pixels from state.pixels onto the main canvas. */
 export function renderPixels() {
   const { gridSize, pixels } = state;
   el.ctx.clearRect(0, 0, gridSize, gridSize);
@@ -80,17 +87,20 @@ export function renderPixels() {
   updatePreview();
 }
 
+/** Full repaint: pixels, optional grid, and zoom layout. */
 export function render(redrawGrid = true) {
   renderPixels();
   if (redrawGrid) drawGridOverlay();
   applyZoom();
 }
 
+/** Set zoom level (clamped) and re-render. */
 export function setZoom(newZoom) {
   state.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, newZoom));
   render(true);
 }
 
+/** Pick zoom so the full grid fits the visible scroll area. */
 export function fitZoom() {
   const mobile = window.matchMedia(MOBILE_MEDIA_QUERY).matches;
   const pad = mobile ? 12 : 48;
@@ -125,6 +135,10 @@ export function flushPixelRender() {
   renderPixels();
 }
 
+/**
+ * Map a pointer event to grid coordinates.
+ * @returns {Point|null} null if outside canvas (unless clamp is true)
+ */
 export function getPixelFromEvent(e, clamp = false) {
   const rect = el.canvas.getBoundingClientRect();
   const scaleX = el.canvas.width / rect.width;

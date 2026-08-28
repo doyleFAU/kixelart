@@ -17,6 +17,7 @@ A free, browser-based pixel art editor. Draw on a grid, pick colors from a wheel
 - [Import & export](#import--export)
 - [Project structure](#project-structure)
 - [For developers](#for-developers)
+- [Architecture (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)
 
 ---
 
@@ -332,6 +333,8 @@ On Vercel, set the same variables in the project dashboard; the build command re
 Older saves under `pixel-studio-v1` are still loaded for backward compatibility.
 
 ### Architecture notes
+
+See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for module map, data flow, sync policy, and render pipeline.
 
 - **`state.js`** holds the single source of truth (pixels, colors, tool, zoom, etc.).
 - **`renderer.js`** turns pixel data into what you see on screen.

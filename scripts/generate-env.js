@@ -1,3 +1,7 @@
+/**
+ * Vercel build step: read SUPABASE_URL and SUPABASE_ANON_KEY from env / .env
+ * and write js/supabase/env.js for the browser bundle.
+ */
 import { writeFileSync, readFileSync, existsSync } from "fs";
 
 function loadDotEnv() {

@@ -1,3 +1,7 @@
+/**
+ * HSV ↔ RGB ↔ hex conversions for the color wheel.
+ * @module utils/color
+ */
 export function hsvToRgb(h, s, v) {
   h = ((h % 360) + 360) % 360;
   const c = v * s;

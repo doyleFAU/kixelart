@@ -1,3 +1,7 @@
+/**
+ * Desktop sidebar and header control bindings (buttons, selects, checkboxes).
+ * @module ui/bindings
+ */
 import { state } from "../state.js";
 import { el, $ } from "../elements.js";
 import { undo, redo } from "../history.js";

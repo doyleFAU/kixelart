@@ -1,3 +1,7 @@
+/**
+ * My Art gallery: named pieces in localStorage with optional Supabase sync.
+ * @module storage/gallery
+ */
 import {
   GALLERY_INDEX_KEY,
   GALLERY_ITEM_PREFIX,

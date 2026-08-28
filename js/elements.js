@@ -1,3 +1,7 @@
+/**
+ * Cached DOM references — populated once by initElements().
+ * @module elements
+ */
 /** Cache of DOM references used across the app. */
 export const el = {
   canvas: null,
@@ -28,6 +32,7 @@ export const el = {
   galleryStatus: null,
 };
 
+/** Query and cache all editor DOM nodes. Call once at startup. */
 export function initElements() {
   el.canvas = document.getElementById("pixel-canvas");
   el.ctx = el.canvas.getContext("2d");

@@ -1,3 +1,7 @@
+/**
+ * Color wheel, hex input, palette, recent colors, and tool selection UI.
+ * @module color/picker
+ */
 import { MAX_RECENT, ERASER_COLOR } from "../config.js";
 import { state } from "../state.js";
 import { el } from "../elements.js";

@@ -1,3 +1,9 @@
+/**
+ * Kixelart application entry point.
+ *
+ * Boot order: DOM cache → restore session → bind input/UI → auth → first paint.
+ * @module main
+ */
 import { initElements } from "./elements.js";
 import { loadProject } from "./storage/project.js";
 import { renderGallery, initGalleryUI } from "./storage/gallery.js";
@@ -20,6 +26,7 @@ import { initAuth } from "./supabase/auth.js";
 import { state } from "./state.js";
 import { el } from "./elements.js";
 
+/** Initialize the editor: load saved work or create a default 32×32 canvas. */
 async function init() {
   initElements();
   drawColorWheel();

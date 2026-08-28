@@ -1,3 +1,7 @@
+/**
+ * Pixel mutations: brush, fill, shapes, mirror, flip, rotate, new canvas.
+ * @module drawing/canvas
+ */
 import { ERASER_COLOR } from "../config.js";
 import { state } from "../state.js";
 import { el } from "../elements.js";

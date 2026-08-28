@@ -1,3 +1,7 @@
+/**
+ * Pointer, touch, and pinch input: draw, pan, shapes, zoom.
+ * @module input/pointer
+ */
 import { state } from "../state.js";
 import { el } from "../elements.js";
 import { saveState } from "../history.js";
@@ -278,6 +282,7 @@ function onPointerCancel(e) {
   endInteraction();
 }
 
+/** Attach pointer listeners to the canvas scroll area. */
 export function bindPointerInput() {
   el.scroll.addEventListener("pointerdown", onPointerDown);
   el.scroll.addEventListener("pointermove", (e) => {

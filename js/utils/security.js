@@ -1,3 +1,8 @@
+/**
+ * Input validation and sanitization for storage, imports, and DOM/CSS output.
+ * All user and localStorage data should pass through these helpers.
+ * @module utils/security
+ */
 import { DEFAULT_PALETTE, MAX_GALLERY_ITEMS } from "../config.js";
 
 export const MAX_IMPORT_BYTES = 10 * 1024 * 1024;

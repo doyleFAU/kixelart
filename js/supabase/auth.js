@@ -1,3 +1,7 @@
+/**
+ * GitHub OAuth sign-in and auth UI for optional cloud gallery sync.
+ * @module supabase/auth
+ */
 import { state } from "../state.js";
 import { getSupabase, isCloudEnabled } from "./client.js";
 import { syncGalleryWithCloud } from "./gallery-sync.js";

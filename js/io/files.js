@@ -1,3 +1,8 @@
+/**
+ * PNG import/export and the download confirmation modal.
+ * Mobile uses Web Share when available; desktop uses blob download.
+ * @module io/files
+ */
 import { state } from "../state.js";
 import { el } from "../elements.js";
 import { rgbToHex, hexToRgb } from "../utils/color.js";
@@ -305,6 +310,7 @@ async function confirmExportDownload() {
   }
 }
 
+/** Open export modal with preview; called from Download / Export button. */
 export function downloadPNG() {
   const { exportCanvas, scale } = buildExportCanvas();
   const dataUrl = exportCanvas.toDataURL("image/png");

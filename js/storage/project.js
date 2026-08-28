@@ -1,3 +1,7 @@
+/**
+ * Session autosave: current canvas, colors, and settings in localStorage.
+ * @module storage/project
+ */
 import {
   STORAGE_KEY,
   LEGACY_STORAGE_KEY,
@@ -16,6 +20,7 @@ import {
   renderRecentColors,
 } from "../color/picker.js";
 
+/** Debounce writes to localStorage and update the save status label. */
 export function scheduleSave() {
   el.saveStatus.textContent = "Saving…";
   el.saveStatus.className = "save-status unsaved";

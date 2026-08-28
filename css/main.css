@@ -1,3 +1,4 @@
+/* Kixelart — imports all stylesheets in dependency order */
 @import "variables.css";
 @import "base.css";
 @import "layout.css";

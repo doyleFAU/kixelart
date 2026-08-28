@@ -1,4 +1,6 @@
--- Run this in Supabase: SQL Editor → New query → paste → Run
+-- Kixelart cloud gallery schema (Supabase PostgreSQL)
+-- Run in: Supabase Dashboard → SQL Editor → New query → paste → Run
+-- Requires GitHub auth provider enabled for gallery sync.
 
 create table if not exists public.gallery_items (
   user_id uuid not null references auth.users (id) on delete cascade,

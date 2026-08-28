@@ -1,3 +1,4 @@
+/* Design tokens: colors, spacing, theme variants (light + dark) */
 :root,
 [data-theme="light"] {
   /* Vintage botanical — light mint & parchment */

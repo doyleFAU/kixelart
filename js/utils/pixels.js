@@ -1,5 +1,10 @@
+/**
+ * Pixel grid helpers and safe HTML escaping for gallery UI.
+ * @module utils/pixels
+ */
 import { sanitizeHexColor } from "./security.js";
 
+/** Deep-copy a 2D pixel array (used by undo and gallery). */
 export function clonePixels(data) {
   return data.map((row) => [...row]);
 }

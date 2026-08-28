@@ -1,3 +1,7 @@
+/**
+ * Mobile layout: bottom toolbar, slide-out sidebar, pinch-zoom hooks.
+ * @module ui/mobile
+ */
 import { MOBILE_MEDIA_QUERY } from "../config.js";
 import { state } from "../state.js";
 import { selectTool } from "../color/picker.js";

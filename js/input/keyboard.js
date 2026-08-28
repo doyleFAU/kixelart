@@ -1,3 +1,7 @@
+/**
+ * Keyboard shortcuts for tools, undo, pan modifier, and brush size.
+ * @module input/keyboard
+ */
 import { state } from "../state.js";
 import { undo, redo } from "../history.js";
 import { render, drawGridOverlay, updateCursorMode } from "../renderer.js";

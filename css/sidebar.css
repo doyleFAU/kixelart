@@ -168,6 +168,41 @@
   width: 100%;
 }
 
+.auth-legal {
+  margin-top: 8px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-legal a {
+  color: var(--text-muted);
+}
+
+.auth-legal a:hover {
+  color: var(--accent);
+}
+
+.site-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  padding: 14px 4px 4px;
+  border-top: 1px solid var(--border-muted);
+  font-size: 11px;
+}
+
+.site-legal a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.site-legal a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .save-art-row {
   display: flex;
   gap: 6px;

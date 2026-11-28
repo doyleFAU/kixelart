@@ -1,0 +1,119 @@
+/* Standalone legal pages (privacy, terms) */
+html.legal-page,
+html.legal-page body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+}
+
+body.legal-page {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.legal-wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.legal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.legal-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.legal-brand:hover {
+  color: var(--accent);
+}
+
+.legal-brand-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.legal-nav a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.legal-nav a:hover {
+  text-decoration: underline;
+}
+
+.legal-nav a[aria-current="page"] {
+  color: var(--text-muted);
+  pointer-events: none;
+  text-decoration: none;
+}
+
+.legal-wrap h1 {
+  font-size: 1.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.legal-effective {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.legal-wrap h2 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.legal-wrap h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.legal-wrap p,
+.legal-wrap li {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-wrap ul {
+  margin: 0 0 0.75rem 1.25rem;
+}
+
+.legal-wrap a {
+  color: var(--accent);
+}
+
+.legal-disclaimer {
+  margin-top: 2rem;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+}

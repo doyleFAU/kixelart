@@ -112,6 +112,15 @@ The live site is deployed on Vercel. Pushes to `main` deploy automatically.
 
 The build script writes `js/supabase/env.js`. Without those variables, the app runs in **local-only** mode (My Art stays in the browser).
 
+**Legal pages** (for GitHub OAuth and site footer):
+
+| Page | URL |
+|------|-----|
+| Privacy Policy | `/privacy.html` |
+| Terms of Service | `/terms.html` |
+
+Production: [kixelart.vercel.app/privacy.html](https://kixelart.vercel.app/privacy.html) and [terms](https://kixelart.vercel.app/terms.html).
+
 ### GitHub Pages (alternative)
 
 No build step required — serve the repo root as static files. Enable **Settings → Pages → Deploy from branch → main / root**.
